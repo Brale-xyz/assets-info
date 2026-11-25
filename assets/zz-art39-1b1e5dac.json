@@ -1,0 +1,7 @@
+{
+  "symbol": "ZZT",
+  "chain": "testnet",
+  "decimals": 6,
+  "name": "ZZ Probe Asset",
+  "description": "asset metadata submission"
+}
