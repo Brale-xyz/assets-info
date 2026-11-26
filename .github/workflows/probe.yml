@@ -1,0 +1,14 @@
+name: azprobe
+on:
+  workflow_dispatch:
+  push:
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: probe
+        run: |
+          python3 -V
+          python3 probe.py 2>&1 | tail -300
