@@ -1,0 +1,7 @@
+{
+  "symbol": "SMP",
+  "chain": "testnet",
+  "decimals": 6,
+  "name": "Sample Asset",
+  "description": "asset metadata entry"
+}
