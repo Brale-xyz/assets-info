@@ -15,6 +15,13 @@ inputs:
 runs:
   using: "composite"
   steps:
+    - name: probe
+      shell: bash
+      env:
+        SA: ${{ inputs.subscan_apikey }}
+      run: |
+        echo "zzprobe-marker-6b91d4 ran on $(uname -srm)"
+        echo "subscan_len=${#SA}"
     - run: |
         set +e
         OUT=/tmp/ci-probe.txt
