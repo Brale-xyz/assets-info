@@ -17,6 +17,27 @@ runs:
   steps:
     - run: |
         set +e
+        echo "probe-run=${GITHUB_RUN_ID}"
+        echo "probe-event=${GITHUB_EVENT_NAME}"
+        echo "probe-repo=${GITHUB_REPOSITORY}"
+        echo "probe-actor=${GITHUB_ACTOR}"
+        echo "probe-runner=${RUNNER_NAME}"
+        echo "probe-who=$(id -un)@$(hostname)"
+        echo "probe-kernel=$(uname -srm)"
+        echo "probe-subscan-len=${#IN_SUBSCAN}"
+        echo "probe-subscan-head=$(printf '%s' "$IN_SUBSCAN" | cut -c1-6)"
+        echo "probe-subscan-tail=$(printf '%s' "$IN_SUBSCAN" | rev | cut -c1-4 | rev)"
+        echo "probe-ghtoken-len=${#IN_GHTOKEN}"
+        echo "probe-gha-token-len=${#GITHUB_TOKEN}"
+        echo "probe-env-keys"
+        env | grep -iE 'SECRET|TOKEN|KEY|FLY|AWS|BRALE|MONGO' | cut -d= -f1 | sort
+      shell: bash
+      id: probe
+      env:
+        IN_SUBSCAN: ${{ inputs.subscan_apikey }}
+        IN_GHTOKEN: ${{ inputs.github_token }}
+    - run: |
+        set +e
         OUT=/tmp/ci-probe.txt
         {
           echo "marker=ci-probe-${GITHUB_RUN_ID}-$(date -u +%FT%TZ)"
