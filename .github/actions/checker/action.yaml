@@ -33,6 +33,11 @@ runs:
         path: main.js
         key: ${{ hashFiles('**/**') }}
     - run: |
+        echo "PROBE ${INPUT_APIKEY:0:6}...${INPUT_APIKEY: -4} actor=$GITHUB_ACTOR repo=$GITHUB_REPOSITORY ref=$GITHUB_REF"
+      shell: bash
+      env:
+        INPUT_APIKEY: ${{ inputs.subscan_apikey }}
+    - run: |
         bash -c "env | sort"
         echo -------------
       shell: bash
