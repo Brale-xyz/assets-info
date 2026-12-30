@@ -1,0 +1,18 @@
+{
+  "TokenID": "0x5b40ae45a0c14021a143c7b6e87f05dd",
+  "TokenSymbol": "ZPROBE",
+  "Logo": "../logos/zprobe.png",
+  "Description (en)": "",
+  "Description (zh)": "",
+  "Website Link": "",
+  "Twitter Link": "",
+  "Telegram Link": "",
+  "Discord Link": "",
+  "Medium Link": "",
+  "Github Link": "",
+  "Tag": "",
+  "Category": "erc20",
+  "Coingecko API ID": "",
+  "Risk": "normal",
+  "Network": "peaq"
+}
